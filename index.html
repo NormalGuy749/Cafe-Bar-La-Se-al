@@ -26,6 +26,8 @@
 <meta property="og:image:height" content="563">
 
 <link rel="stylesheet" href="css/styles.css">
+<script src="js/config.js" defer></script>
+<script src="js/main.js" defer></script>
 </head>
 
 <body>
@@ -93,11 +95,17 @@
       </div>
 
       <figure class="hero__media">
-        <img class="hero__photo"
-             src="assets/images/fachada.jpg"
-             width="1000" height="563"
-             alt="Fachada de Café-Bar La Señal, con el rótulo sobre el escaparate, en la esquina de Manzanedo con Roble."
-             fetchpriority="high" decoding="async">
+        <picture>
+          <source type="image/avif" sizes="(min-width: 48rem) 45vw, min(100vw, 30rem)"
+                  srcset="assets/images/fachada-500.avif 500w, assets/images/fachada.avif 1000w">
+          <source type="image/webp" sizes="(min-width: 48rem) 45vw, min(100vw, 30rem)"
+                  srcset="assets/images/fachada-500.webp 500w, assets/images/fachada.webp 1000w">
+          <img class="hero__photo"
+               src="assets/images/fachada.jpg"
+               width="1000" height="563"
+               alt="Fachada de Café-Bar La Señal, con el rótulo sobre el escaparate, en la esquina de Manzanedo con Roble."
+               fetchpriority="high" decoding="async">
+        </picture>
       </figure>
 
     </div>
@@ -183,19 +191,33 @@
         </div>
         <ul class="plates__grid">
           <li class="plate">
-            <img src="assets/images/plato-cachopo.jpg" width="750" height="1000"
-                 loading="lazy" decoding="async"
-                 alt="Plato de carne rebozada cubierta con lonchas de jamón, junto a una ración de patatas fritas sobre pizarra negra.">
+            <picture>
+              <source type="image/avif" sizes="(min-width: 48rem) 33vw, 100vw"
+                      srcset="assets/images/plato-cachopo-400.avif 400w, assets/images/plato-cachopo.avif 750w">
+              <source type="image/webp" sizes="(min-width: 48rem) 33vw, 100vw"
+                      srcset="assets/images/plato-cachopo-400.webp 400w, assets/images/plato-cachopo.webp 750w">
+              <img src="assets/images/plato-cachopo.jpg" width="750" height="1000"
+                   loading="lazy" decoding="async"
+                   alt="Plato de carne rebozada cubierta con lonchas de jamón, junto a una ración de patatas fritas sobre pizarra negra.">
+            </picture>
           </li>
           <li class="plate">
-            <img src="assets/images/plato-pulpo.jpg" width="495" height="619"
-                 loading="lazy" decoding="async"
-                 alt="Ración de pulpo a la brasa con patatas y una ensalada de tomate y lechuga al lado.">
+            <picture>
+              <source type="image/avif" srcset="assets/images/plato-pulpo.avif">
+              <source type="image/webp" srcset="assets/images/plato-pulpo.webp">
+              <img src="assets/images/plato-pulpo.jpg" width="495" height="619"
+                   loading="lazy" decoding="async"
+                   alt="Ración de pulpo a la brasa con patatas y una ensalada de tomate y lechuga al lado.">
+            </picture>
           </li>
           <li class="plate">
-            <img src="assets/images/plato-jamon.jpg" width="416" height="560"
-                 loading="lazy" decoding="async"
-                 alt="Plato de jamón con picos de pan y una caña de cerveza sobre la mesa del bar.">
+            <picture>
+              <source type="image/avif" srcset="assets/images/plato-jamon.avif">
+              <source type="image/webp" srcset="assets/images/plato-jamon.webp">
+              <img src="assets/images/plato-jamon.jpg" width="416" height="560"
+                   loading="lazy" decoding="async"
+                   alt="Plato de jamón con picos de pan y una caña de cerveza sobre la mesa del bar.">
+            </picture>
           </li>
         </ul>
       </div>
@@ -275,9 +297,13 @@
           </div>
 
           <figure class="place__figure">
-            <img src="assets/images/fachada-calle.jpg" width="640" height="480"
-                 loading="lazy" decoding="async"
-                 alt="Rótulo de Café-Bar La Señal sobre el escaparate, con la puerta de entrada a la derecha.">
+            <picture>
+              <source type="image/avif" srcset="assets/images/fachada-calle.avif">
+              <source type="image/webp" srcset="assets/images/fachada-calle.webp">
+              <img src="assets/images/fachada-calle.jpg" width="640" height="480"
+                   loading="lazy" decoding="async"
+                   alt="Rótulo de Café-Bar La Señal sobre el escaparate, con la puerta de entrada a la derecha.">
+            </picture>
             <figcaption>La fachada y el rótulo, en la esquina de Manzanedo con Roble.</figcaption>
           </figure>
         </div>
@@ -393,7 +419,5 @@
 }
 </script>
 
-<script src="js/config.js"></script>
-<script src="js/main.js"></script>
 </body>
 </html>

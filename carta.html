@@ -26,6 +26,8 @@
 <meta property="og:image:height" content="1000">
 
 <link rel="stylesheet" href="css/styles.css">
+<script src="js/config.js" defer></script>
+<script src="js/main.js" defer></script>
 </head>
 
 <body>
@@ -116,10 +118,16 @@
 
       <article class="menu-feature">
         <figure class="menu-feature__media">
-          <img src="assets/images/plato-cachopo.jpg"
-               width="750" height="1000"
-               loading="lazy" decoding="async"
-               alt="Plato de carne rebozada cubierto con lonchas de jamón, con patatas fritas al lado, sobre una pizarra negra.">
+          <picture>
+            <source type="image/avif" sizes="(min-width: 48rem) 45vw, 100vw"
+                    srcset="assets/images/plato-cachopo-400.avif 400w, assets/images/plato-cachopo.avif 750w">
+            <source type="image/webp" sizes="(min-width: 48rem) 45vw, 100vw"
+                    srcset="assets/images/plato-cachopo-400.webp 400w, assets/images/plato-cachopo.webp 750w">
+            <img src="assets/images/plato-cachopo.jpg"
+                 width="750" height="1000"
+                 loading="lazy" decoding="async"
+                 alt="Plato de carne rebozada cubierto con lonchas de jamón, con patatas fritas al lado, sobre una pizarra negra.">
+          </picture>
           <figcaption>Foto del local</figcaption>
         </figure>
 
@@ -137,10 +145,14 @@
       <ul class="menu-list">
         <li class="menu-dish">
           <figure class="menu-dish__media">
-            <img src="assets/images/plato-pulpo.jpg"
-                 width="495" height="619"
-                 loading="lazy" decoding="async"
-                 alt="Pulpo con patatas y una ensalada de tomate y lechuga sobre una pizarra negra.">
+            <picture>
+              <source type="image/avif" srcset="assets/images/plato-pulpo.avif">
+              <source type="image/webp" srcset="assets/images/plato-pulpo.webp">
+              <img src="assets/images/plato-pulpo.jpg"
+                   width="495" height="619"
+                   loading="lazy" decoding="async"
+                   alt="Pulpo con patatas y una ensalada de tomate y lechuga sobre una pizarra negra.">
+            </picture>
           </figure>
           <div class="menu-dish__body">
             <h3>Pulpo con patatas</h3>
@@ -151,10 +163,14 @@
 
         <li class="menu-dish">
           <figure class="menu-dish__media">
-            <img src="assets/images/plato-jamon.jpg"
-                 width="416" height="560"
-                 loading="lazy" decoding="async"
-                 alt="Ración de jamón con picos de pan y una caña de cerveza sobre la mesa del bar.">
+            <picture>
+              <source type="image/avif" srcset="assets/images/plato-jamon.avif">
+              <source type="image/webp" srcset="assets/images/plato-jamon.webp">
+              <img src="assets/images/plato-jamon.jpg"
+                   width="416" height="560"
+                   loading="lazy" decoding="async"
+                   alt="Ración de jamón con picos de pan y una caña de cerveza sobre la mesa del bar.">
+            </picture>
           </figure>
           <div class="menu-dish__body">
             <h3>Jamón con picos</h3>
@@ -165,10 +181,14 @@
 
         <li class="menu-dish">
           <figure class="menu-dish__media">
-            <img src="assets/images/plato-huevos-jamon.jpg"
-                 width="495" height="591"
-                 loading="lazy" decoding="async"
-                 alt="Tostada con jamón y dos huevos fritos espolvoreados con pimentón, en un plato blanco.">
+            <picture>
+              <source type="image/avif" srcset="assets/images/plato-huevos-jamon.avif">
+              <source type="image/webp" srcset="assets/images/plato-huevos-jamon.webp">
+              <img src="assets/images/plato-huevos-jamon.jpg"
+                   width="495" height="591"
+                   loading="lazy" decoding="async"
+                   alt="Tostada con jamón y dos huevos fritos espolvoreados con pimentón, en un plato blanco.">
+            </picture>
           </figure>
           <div class="menu-dish__body">
             <h3>Huevos fritos con jamón</h3>
@@ -179,10 +199,14 @@
 
         <li class="menu-dish">
           <figure class="menu-dish__media">
-            <img src="assets/images/plato-nachos.jpg"
-                 width="495" height="569"
-                 loading="lazy" decoding="async"
-                 alt="Nachos con carne picada y salsa de queso en un plato blanco.">
+            <picture>
+              <source type="image/avif" srcset="assets/images/plato-nachos.avif">
+              <source type="image/webp" srcset="assets/images/plato-nachos.webp">
+              <img src="assets/images/plato-nachos.jpg"
+                   width="495" height="569"
+                   loading="lazy" decoding="async"
+                   alt="Nachos con carne picada y salsa de queso en un plato blanco.">
+            </picture>
           </figure>
           <div class="menu-dish__body">
             <h3>Nachos con carne y queso</h3>
@@ -193,10 +217,14 @@
 
         <li class="menu-dish">
           <figure class="menu-dish__media menu-dish__media--calamares">
-            <img src="assets/images/plato-calamares.jpg"
-                 width="345" height="258"
-                 loading="lazy" decoding="async"
-                 alt="Rejos fritos con limón en un plato blanco.">
+            <picture>
+              <source type="image/avif" srcset="assets/images/plato-calamares.avif">
+              <source type="image/webp" srcset="assets/images/plato-calamares.webp">
+              <img src="assets/images/plato-calamares.jpg"
+                   width="345" height="258"
+                   loading="lazy" decoding="async"
+                   alt="Rejos fritos con limón en un plato blanco.">
+            </picture>
           </figure>
           <div class="menu-dish__body">
             <h3>Rejos fritos</h3>
@@ -300,7 +328,5 @@
   </div>
 </footer>
 
-<script src="js/config.js"></script>
-<script src="js/main.js"></script>
 </body>
 </html>

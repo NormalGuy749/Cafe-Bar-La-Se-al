@@ -5,9 +5,7 @@
   if (!CONFIG) return;
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
-  var $$ = function (sel, root) {
-    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
-  };
+  var $$ = function (sel, root) { return (root || document).querySelectorAll(sel); };
 
   function toDial(number) {
     var digits = String(number || "").replace(/[^\d+]/g, "");
@@ -144,7 +142,7 @@
   var hoursBadge = $("#hours-badge");
 
   if (hoursList && Array.isArray(hours.days) && hours.days.length) {
-    hoursList.textContent = "";
+    var hoursFrag = document.createDocumentFragment();
     hours.days.forEach(function (row) {
       var wrap = document.createElement("div");
       wrap.className = "hours__row";
@@ -154,8 +152,10 @@
       dd.textContent = row.value;
       wrap.appendChild(dt);
       wrap.appendChild(dd);
-      hoursList.appendChild(wrap);
+      hoursFrag.appendChild(wrap);
     });
+    hoursList.textContent = "";
+    hoursList.appendChild(hoursFrag);
   }
   if (hoursBadge) {
     hoursBadge.textContent = hours.status === "verified"
@@ -169,7 +169,7 @@
   var documented = $("#menu-documented");
 
   if (documented && Array.isArray(menu.documentedCategories)) {
-    documented.textContent = "";
+    var documentedFrag = document.createDocumentFragment();
     menu.documentedCategories.forEach(function (name, index) {
       var li = document.createElement("li");
       li.className = "menu-row";
@@ -185,13 +185,15 @@
 
       li.appendChild(num);
       li.appendChild(label);
-      documented.appendChild(li);
+      documentedFrag.appendChild(li);
     });
+    documented.textContent = "";
+    documented.appendChild(documentedFrag);
   }
 
   if (menuReady && menu.status === "ready" && Array.isArray(menu.categories) &&
       menu.categories.length) {
-    menuReady.textContent = "";
+    var menuFrag = document.createDocumentFragment();
     menu.categories.forEach(function (cat) {
       var section = document.createElement("section");
       section.className = "menu-cat";
@@ -233,8 +235,10 @@
       });
 
       section.appendChild(list);
-      menuReady.appendChild(section);
+      menuFrag.appendChild(section);
     });
+    menuReady.textContent = "";
+    menuReady.appendChild(menuFrag);
     menuReady.hidden = false;
     if (menuPanel) menuPanel.hidden = true;
   }

@@ -77,9 +77,14 @@ construir las URL de mapas): si cambia, hay que actualizar los dos sitios.
 
 - **Sin fuentes web**: Palatino/Georgia para titulares y Segoe UI/system sans para texto. Cero
   peticiones externas, cero parpadeo, ninguna licencia de terceros.
-- **Fotografías reales, optimizadas**: los originales de `images/` se convierten a JPEG de 416–1000
-  px en `assets/images/` (≈423 KB en total). La fachada de la portada carga con la página
-  (`fetchpriority="high"`); el resto, en diferido. `width`/`height` reales para no provocar saltos.
+- **Fotografías reales, optimizadas**: cada foto se sirve en AVIF o WebP con el JPEG de 416–1000 px
+  de `assets/images/` como respaldo (`<picture>`); la fachada y el cachopo tienen además una
+  variante pequeña (`-500`, `-400`) para móvil (`srcset`/`sizes`). Peso de imágenes al abrir la
+  portada: ≈113 KB en móvil y ≈210 KB en escritorio (antes ≈433 KB). La fachada de la portada carga
+  con la página (`fetchpriority="high"`); el resto, en diferido. `width`/`height` reales para no
+  provocar saltos.
+- **Scripts en `<head>` con `defer`**: se descargan en paralelo con el CSS y se ejecutan al terminar
+  el análisis del HTML, en orden (`config.js` antes que `main.js`).
 - **Favicon de marca**: el logotipo del rótulo del local —la flecha con zigzag y la n—,
   vectorizado desde la foto de la fachada, con el verde y el tan de la propia web. El SVG es el
   icono principal y hay un PNG de 32 px de respaldo. Las URL llevan `?v=20261022` para que el

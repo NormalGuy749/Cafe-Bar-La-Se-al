@@ -62,19 +62,17 @@ out = replaceOnce(
   "favicon PNG"
 );
 
-out = replaceOnce(
-  out,
-  /<script src="js\/config\.js"><\/script>/,
-  () => `<script>\n${config}\n</script>`,
-  "js/config.js"
-);
+// Los scripts van en <head> con defer; la copia de un archivo suelto los
+// incrusta al final del <body>, donde ya existe todo el DOM.
+const scriptTag = (name) => new RegExp(`<script src="js\\/${name}\\.js" defer><\\/script>\\n?`);
+for (const name of ["config", "main"]) {
+  if (!scriptTag(name).test(out)) warnings.push(`No se encontró en index.html: js/${name}.js`);
+  out = out.replace(scriptTag(name), "");
+}
+out = out.replace("</body>", () => `<script>\n${config}\n</script>\n<script>\n${main}\n</script>\n</body>`);
 
-out = replaceOnce(
-  out,
-  /<script src="js\/main\.js"><\/script>/,
-  () => `<script>\n${main}\n</script>`,
-  "js/main.js"
-);
+// Las fuentes AVIF/WebP de <picture> se retiran: la copia usa el <img> JPEG incrustado.
+out = out.replace(/[ \t]*<source\b[^>]*>\n?/g, "");
 
 // Las fotos también se incrustan: la copia de un archivo suelto no puede
 const imageRefs = new Set(
