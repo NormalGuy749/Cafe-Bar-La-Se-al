@@ -14,26 +14,26 @@ Landing page en español para un café-bar de barrio en Don Benito (Badajoz).
 index.html                      Marcado y textos de la portada
 carta.html                      Carta visual: selección provisional de platos
 css/styles.css                  Sistema visual (tokens + componentes y estilos de la carta)
-js/config.js                    Datos variables, estados de verificación y URLs
-js/main.js                      Comportamiento (enlaces, horario, menú, mapa)
+js/config.js                    Datos variables: negocio, horario, platos, estados de verificación y URLs
+js/main.js                      Comportamiento (enlaces, horario y «abierto ahora», carta, visor de fotos, mapa)
 assets/favicon.svg              Logotipo del rótulo (flecha, zigzag y n) vectorizado (1,1 KB)
 assets/favicon-32.png           Respaldo PNG 32×32 del mismo logotipo (0,7 KB)
-assets/images/                  Fotos optimizadas para la web: fachada y seis platos
-images/                         Fotografías originales aportadas para la propuesta (sin tocar)
+assets/images/                  Fotos para la web en AVIF, WebP y JPEG (respaldo): fachada y seis platos
+404.html                        Página de error de GitHub Pages
 docs/investigacion.md           Fuentes, datos confirmados y discrepancias
 docs/diseno.md                  Brief, tokens, contraste, jerarquía y comportamiento
 docs/derechos-imagenes.md       Política de imágenes y cómo incorporar las del propietario
 docs/pendientes-propietario.md  Qué falta y las preguntas para el dueño
 docs/pruebas.md                 Pruebas ejecutadas, resultados y limitaciones
 docs/capturas/                  Capturas: histórico + carpeta de la versión actual
-docs/capturas/2026-10-22/       Capturas de la portada (viewport exacto por CDP)
-docs/capturas/2026-10-22-carta/ Capturas de la carta visual
+docs/capturas/2026-10-21/       Capturas de portada, carta y ubicación (viewport exacto por CDP)
 pruebas/serve.mjs               Servidor local mínimo (Node, sin dependencias)
 pruebas/build-render-check.mjs  Genera la copia de un solo archivo
 pruebas/check.mjs               Comprobaciones estáticas de la portada
 pruebas/check-carta.mjs         Comprobaciones estáticas de la carta
 pruebas/capturas.mjs            Capturas con viewport exacto (Chrome + CDP)
-pruebas/render-check.html       Copia generada (no editar)
+pruebas/sellar-versiones.mjs    Añade ?v=huella a CSS y JS (ejecutar antes de publicar)
+pruebas/render-check.html       Copia generada bajo demanda; no se versiona
 ```
 
 ## Secciones de la página
@@ -63,6 +63,8 @@ Casi todo lo variable vive en `js/config.js`:
 
 | Quiero… | Toca |
 |---|---|
+| Cambiar, añadir o quitar fotos de platos | `dishes` (alimenta la carta visual y la portada) |
+| Cambiar el horario | `hours.days` (alimenta la lista, el resumen y «abierto ahora») |
 | Poner la carta real | `menu.status = "ready"` y rellenar `menu.categories` |
 | Publicar el teléfono como enlace de llamada | `phone.status = "verified"` |
 | Mostrar el botón de WhatsApp | `whatsapp.status = "verified"` y `whatsapp.number` |
@@ -70,8 +72,9 @@ Casi todo lo variable vive en `js/config.js`:
 | Confirmar el horario | `hours.status = "verified"` (y corregir `hours.days`) |
 | Quitar el aviso de propuesta | `proposal.active = false` **solo** con la aprobación del dueño |
 
-Los textos largos están en `index.html`. La dirección aparece allí y también en `config.js` (para
-construir las URL de mapas): si cambia, hay que actualizar los dos sitios.
+Los textos largos están en `index.html`. El HTML conserva una copia estática del horario y de los platos
+(sirve sin JavaScript y para buscadores); `node pruebas/check.mjs` avisa si deja de coincidir con
+`config.js`. Antes de publicar: `node pruebas/sellar-versiones.mjs`.
 
 ## Decisiones técnicas
 
@@ -110,3 +113,15 @@ construir las URL de mapas): si cambia, hay que actualizar los dos sitios.
 - **Canonical y `og:url`** apuntan a la URL real de GitHub Pages; `robots: noindex` mientras sea
   una propuesta no oficial.
 - **Sin analítica, sin cookies, sin formularios.**
+
+## Comportamiento dinámico
+
+- **«Abierto ahora»** en la portada, según `hours.days` y la hora de `business.timeZone`
+  (Europe/Madrid); resalta el día de hoy en el horario. Gestiona cierres de madrugada.
+- **Carta y fotos desde `dishes`**; visor de fotos con `<dialog>` (Esc para cerrar).
+- **Navegación** con la sección activa al hacer scroll, aparición suave de bloques
+  (desactivada con `prefers-reduced-motion`), **modo oscuro** automático.
+- **Copiar dirección** y **Compartir** (solo si el navegador lo permite).
+- **Mapa**: si Google no responde en `map.timeoutMs`, aparece «Reintentar».
+- **JSON-LD** generado desde la configuración; el teléfono y el horario solo se publican cuando su
+  estado es `verified`.

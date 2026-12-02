@@ -12,6 +12,7 @@
 import { readFile } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -376,9 +377,8 @@ check("JavaScript sin dependencias ni console.log en producción", () => {
 /* ---------- 11. Copia de pruebas al día ---------- */
 check("pruebas/render-check.html está generada desde los archivos actuales", () => {
   const problems = [];
-  if (!exists("pruebas/render-check.html")) {
-    return ["No existe pruebas/render-check.html: ejecuta node pruebas/build-render-check.mjs"];
-  }
+  // La copia se genera bajo demanda y no se versiona (está en .gitignore).
+  if (!exists("pruebas/render-check.html")) return [];
   const copy = readSync("pruebas/render-check.html");
   const declared = (copy.match(/fuentes: ([^\n]+?)\s*-->/) || [])[1] || "";
   if (!declared) {
@@ -402,6 +402,40 @@ check("pruebas/render-check.html está generada desde los archivos actuales", ()
     problems.push("La copia está desfasada: vuelve a ejecutar build-render-check.mjs");
   if (!copy.includes(css.slice(0, 200))) problems.push("La copia no contiene el CSS actual");
   return problems;
+});
+
+/* ---------- 12. Datos únicos y versiones ---------- */
+check("Cada plato de config.js aparece igual en carta.html (y en la portada si es home)", () => {
+  const problems = [];
+  const carta = readSync("carta.html").replace(/\s+/g, " ");
+  const dishes = [...config.matchAll(/\{\s*id: "([^"]+)", name: "([^"]+)",[\s\S]*?alt: "([^"]+)",\s*text: "([^"]+)"([\s\S]*?)\n    \}/g)];
+  if (dishes.length < 6) problems.push(`Solo se leen ${dishes.length} platos de config.js`);
+  for (const [, id, name, alt, text, rest] of dishes) {
+    for (const [label, value] of [["nombre", name], ["alt", alt], ["texto", text]]) {
+      if (!carta.includes(value)) problems.push(`carta.html no contiene el ${label} de «${id}»`);
+    }
+    if (/home:\s*true/.test(rest) && !html.replace(/\s+/g, " ").includes(alt))
+      problems.push(`index.html no contiene el alt de «${id}»`);
+  }
+  return problems;
+});
+
+check("Horario de config.js: cada tramo tiene dow, y el texto coincide con index.html", () => {
+  const problems = [];
+  const rows = [...config.matchAll(/\{ day: "([^"]+)", value: "([^"]+)", dow: \[([\d, ]+)\]/g)];
+  if (rows.length < 4) problems.push("No se leen los tramos horarios de config.js");
+  for (const [, day, value] of rows) {
+    if (!html.includes(`<dt>${day}</dt><dd>${value}</dd>`))
+      problems.push(`El horario estático de index.html no coincide: ${day} ${value}`);
+  }
+  return problems;
+});
+
+check("Las referencias a CSS y JS llevan la versión al día (pruebas/sellar-versiones.mjs)", () => {
+  const out = execFileSync(process.execPath, [join(root, "pruebas/sellar-versiones.mjs"), "--check"], {
+    encoding: "utf8"
+  });
+  return /al día/.test(out) ? [] : [out.trim()];
 });
 
 /* ---------- Resultado ---------- */

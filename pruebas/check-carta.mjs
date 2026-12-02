@@ -199,7 +199,7 @@ check("Los seis platos identificados están presentes", () => {
     "Jamón con picos",
     "Huevos fritos con jamón",
     "Nachos con carne y queso",
-    "Calamares fritos"
+    "Rejos fritos"
   ];
   return names.filter((name) => !html.includes(name)).map((name) => `Falta: ${name}`);
 });

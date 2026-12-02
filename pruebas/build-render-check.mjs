@@ -38,7 +38,7 @@ let out = html;
 
 out = replaceOnce(
   out,
-  /<link rel="stylesheet" href="css\/styles\.css">/,
+  /<link rel="stylesheet" href="css\/styles\.css(?:\?[^"]*)?">/,
   () => `<style>\n${css}\n</style>`,
   "hoja de estilos"
 );
@@ -64,7 +64,7 @@ out = replaceOnce(
 
 // Los scripts van en <head> con defer; la copia de un archivo suelto los
 // incrusta al final del <body>, donde ya existe todo el DOM.
-const scriptTag = (name) => new RegExp(`<script src="js\\/${name}\\.js" defer><\\/script>\\n?`);
+const scriptTag = (name) => new RegExp(`<script src="js\\/${name}\\.js(?:\\?[^"]*)?" defer><\\/script>\\n?`);
 for (const name of ["config", "main"]) {
   if (!scriptTag(name).test(out)) warnings.push(`No se encontró en index.html: js/${name}.js`);
   out = out.replace(scriptTag(name), "");

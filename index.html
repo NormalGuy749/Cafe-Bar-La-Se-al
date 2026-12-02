@@ -6,7 +6,8 @@
 
 <title>Café-Bar La Señal — cafetería-bar en Don Benito</title>
 <meta name="description" content="Cafetería-bar en la esquina de Manzanedo con Roble, Don Benito (Badajoz). Dirección, horario publicado, cómo llegar y carta pendiente de confirmar.">
-<meta name="theme-color" content="#243B30">
+<meta name="theme-color" content="#243B30" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141C18" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon-32.png?v=20261022" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon.svg?v=20261022" type="image/svg+xml" sizes="any">
 <link rel="canonical" href="https://normalguy749.github.io/Cafe-Bar-La-Se-al/">
@@ -25,9 +26,9 @@
 <meta property="og:image:width" content="1000">
 <meta property="og:image:height" content="563">
 
-<link rel="stylesheet" href="css/styles.css">
-<script src="js/config.js" defer></script>
-<script src="js/main.js" defer></script>
+<link rel="stylesheet" href="css/styles.css?v=b78fa5d4">
+<script src="js/config.js?v=e3c2c263" defer></script>
+<script src="js/main.js?v=5439e887" defer></script>
 </head>
 
 <body>
@@ -35,8 +36,15 @@
 
 <p class="proposal" role="note">
   <span class="proposal__dot" aria-hidden="true"></span>
-  Propuesta de diseño no oficial · pendiente de aprobación del establecimiento
+  <span class="proposal__text">Propuesta de diseño no oficial · pendiente de aprobación del establecimiento</span>
 </p>
+
+<noscript>
+  <p class="noscript-note">
+    Sin JavaScript no funcionan los botones de mapa, el estado «abierto ahora» ni el
+    mapa. La dirección y el horario están en la sección «Dónde estamos».
+  </p>
+</noscript>
 
 <header class="site-header">
   <div class="wrap site-header__inner">
@@ -117,12 +125,13 @@
       <div class="fact">
         <p class="fact__label">Dónde</p>
         <p class="fact__value">Manzanedo, esquina con Roble</p>
-        <p class="fact__note">06400 Don Benito · Badajoz</p>
+        <p class="fact__note" data-bind="postal">06400 Don Benito · Badajoz</p>
       </div>
       <div class="fact">
         <p class="fact__label">Horario publicado</p>
-        <p class="fact__value">Abre a las 6:30</p>
-        <p class="fact__note">Lunes cerrado · <a href="#ubicacion">ver la semana</a></p>
+        <p class="fact__value" id="fact-open">Abre a las 6:30</p>
+        <p class="fact__note"><span id="fact-closed">Lunes cerrado</span> · <a href="#ubicacion">ver la semana</a></p>
+        <p class="fact__state" id="open-now" hidden></p>
       </div>
       <div class="fact">
         <p class="fact__label">Teléfono</p>
@@ -198,7 +207,7 @@
                       srcset="assets/images/plato-cachopo-400.webp 400w, assets/images/plato-cachopo.webp 750w">
               <img src="assets/images/plato-cachopo.jpg" width="750" height="1000"
                    loading="lazy" decoding="async"
-                   alt="Plato de carne rebozada cubierta con lonchas de jamón, junto a una ración de patatas fritas sobre pizarra negra.">
+                   alt="Plato de carne rebozada cubierto con lonchas de jamón, con patatas fritas al lado, sobre una pizarra negra.">
             </picture>
           </li>
           <li class="plate">
@@ -207,7 +216,7 @@
               <source type="image/webp" srcset="assets/images/plato-pulpo.webp">
               <img src="assets/images/plato-pulpo.jpg" width="495" height="619"
                    loading="lazy" decoding="async"
-                   alt="Ración de pulpo a la brasa con patatas y una ensalada de tomate y lechuga al lado.">
+                   alt="Pulpo con patatas y una ensalada de tomate y lechuga sobre una pizarra negra.">
             </picture>
           </li>
           <li class="plate">
@@ -216,7 +225,7 @@
               <source type="image/webp" srcset="assets/images/plato-jamon.webp">
               <img src="assets/images/plato-jamon.jpg" width="416" height="560"
                    loading="lazy" decoding="async"
-                   alt="Plato de jamón con picos de pan y una caña de cerveza sobre la mesa del bar.">
+                   alt="Ración de jamón con picos de pan y una caña de cerveza sobre la mesa del bar.">
             </picture>
           </li>
         </ul>
@@ -285,7 +294,7 @@
           <address class="address">
             <span class="address__line">Calle Manzanedo</span>
             <span class="address__line">esquina con calle Roble</span>
-            <span class="address__line">06400 Don Benito · Badajoz</span>
+            <span class="address__line" data-bind="postal">06400 Don Benito · Badajoz</span>
           </address>
 
           <p class="note">
@@ -294,7 +303,10 @@
 
           <div class="place__actions">
             <a class="btn btn--solid" data-maps-link href="#ubicacion">Cómo llegar</a>
+            <button class="btn btn--outline" type="button" data-copy-address hidden>Copiar dirección</button>
+            <button class="btn btn--outline" type="button" data-share hidden>Compartir</button>
           </div>
+          <p class="sr-only" id="action-status" aria-live="polite"></p>
 
           <figure class="place__figure">
             <picture>
@@ -374,7 +386,7 @@
       </p>
       <address class="address address--on-dark">
         <span class="address__line">Calle Manzanedo, esquina con Roble</span>
-        <span class="address__line">06400 Don Benito · Badajoz</span>
+        <span class="address__line" data-bind="postal">06400 Don Benito · Badajoz</span>
       </address>
     </div>
 

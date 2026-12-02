@@ -6,7 +6,8 @@
 
 <title>Carta visual · Café-Bar La Señal — Don Benito</title>
 <meta name="description" content="Selección visual de seis platos fotografiados en Café-Bar La Señal, Don Benito. Sin precios ni alérgenos confirmados.">
-<meta name="theme-color" content="#243B30">
+<meta name="theme-color" content="#243B30" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141C18" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon-32.png?v=20261022" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon.svg?v=20261022" type="image/svg+xml" sizes="any">
 <link rel="canonical" href="https://normalguy749.github.io/Cafe-Bar-La-Se-al/carta.html">
@@ -25,9 +26,9 @@
 <meta property="og:image:width" content="750">
 <meta property="og:image:height" content="1000">
 
-<link rel="stylesheet" href="css/styles.css">
-<script src="js/config.js" defer></script>
-<script src="js/main.js" defer></script>
+<link rel="stylesheet" href="css/styles.css?v=b78fa5d4">
+<script src="js/config.js?v=e3c2c263" defer></script>
+<script src="js/main.js?v=5439e887" defer></script>
 </head>
 
 <body>
@@ -35,8 +36,15 @@
 
 <p class="proposal" role="note">
   <span class="proposal__dot" aria-hidden="true"></span>
-  Propuesta de diseño no oficial · pendiente de aprobación del establecimiento
+  <span class="proposal__text">Propuesta de diseño no oficial · pendiente de aprobación del establecimiento</span>
 </p>
+
+<noscript>
+  <p class="noscript-note">
+    Sin JavaScript no funcionan los botones de mapa, el estado «abierto ahora» ni el
+    mapa. La dirección y el horario están en la sección «Dónde estamos».
+  </p>
+</noscript>
 
 <header class="site-header">
   <div class="wrap site-header__inner">
@@ -216,11 +224,11 @@
         </li>
 
         <li class="menu-dish">
-          <figure class="menu-dish__media menu-dish__media--calamares">
+          <figure class="menu-dish__media menu-dish__media--rejos">
             <picture>
-              <source type="image/avif" srcset="assets/images/plato-calamares.avif">
-              <source type="image/webp" srcset="assets/images/plato-calamares.webp">
-              <img src="assets/images/plato-calamares.jpg"
+              <source type="image/avif" srcset="assets/images/plato-rejos.avif">
+              <source type="image/webp" srcset="assets/images/plato-rejos.webp">
+              <img src="assets/images/plato-rejos.jpg"
                    width="345" height="258"
                    loading="lazy" decoding="async"
                    alt="Rejos fritos con limón en un plato blanco.">
@@ -299,7 +307,7 @@
       </p>
       <address class="address address--on-dark">
         <span class="address__line">Calle Manzanedo, esquina con Roble</span>
-        <span class="address__line">06400 Don Benito · Badajoz</span>
+        <span class="address__line" data-bind="postal">06400 Don Benito · Badajoz</span>
       </address>
     </div>
 
